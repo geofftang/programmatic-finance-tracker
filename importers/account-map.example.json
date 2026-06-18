@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy to account-map.json and fill in real SimpleFIN ids. Run scripts/list-simplefin-accounts.py to get the ACT-... ids for your connected accounts. Entries whose simplefin_id starts with TODO_ are skipped by the importer, so you can stub accounts before connecting them.",
+  "accounts": [
+    {
+      "simplefin_id": "TODO_run_list-simplefin-accounts.py",
+      "beancount_account": "Assets:Cash:MyBank:Checking",
+      "default_expense": "Expenses:Uncategorized",
+      "note": "A checking account (asset). Replace simplefin_id with the real ACT-... id."
+    },
+    {
+      "simplefin_id": "TODO_run_list-simplefin-accounts.py",
+      "beancount_account": "Liabilities:CreditCard:MyBank:Rewards",
+      "default_expense": "Expenses:Uncategorized",
+      "note": "A credit card (liability — purchases post negative)."
+    }
+  ]
+}

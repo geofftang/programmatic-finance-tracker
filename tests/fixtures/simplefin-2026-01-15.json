@@ -1,0 +1,102 @@
+{
+  "accounts": [
+    {
+      "id": "ACT-synthetic-checking-0001",
+      "name": "Synthetic Checking",
+      "currency": "USD",
+      "balance": "3415.10",
+      "available-balance": "3415.10",
+      "balance-date": 1736899200,
+      "org": {
+        "domain": "example.com",
+        "name": "Synthetic Bank",
+        "sfin-url": "https://beta-bridge.simplefin.org/simplefin",
+        "url": "https://example.com",
+        "id": "ORG-synthetic-bank"
+      },
+      "transactions": [
+        {
+          "id": "SYN-chk-0001",
+          "posted": "2026-01-05T12:00:00+00:00",
+          "transacted_at": "2026-01-05T12:00:00+00:00",
+          "amount": "3000.00",
+          "description": "ACME PAYROLL DIRECT DEPOSIT",
+          "payee_name": "ACME CORP"
+        },
+        {
+          "id": "SYN-chk-0002",
+          "posted": "2026-01-07T12:00:00+00:00",
+          "transacted_at": "2026-01-07T12:00:00+00:00",
+          "amount": "-1500.00",
+          "description": "ONLINE ACH PAYMENT THANK YOU",
+          "payee_name": null
+        },
+        {
+          "id": "SYN-chk-0003",
+          "posted": "2026-01-10T12:00:00+00:00",
+          "transacted_at": "2026-01-10T12:00:00+00:00",
+          "amount": "0.50",
+          "description": "INTEREST PAYMENT",
+          "payee_name": null
+        },
+        {
+          "id": "SYN-chk-0004",
+          "posted": "2026-01-12T12:00:00+00:00",
+          "transacted_at": "2026-01-12T12:00:00+00:00",
+          "amount": "-85.40",
+          "description": "CON ED OF NY CECONY",
+          "payee_name": "CON EDISON"
+        }
+      ]
+    },
+    {
+      "id": "ACT-synthetic-card-0002",
+      "name": "Synthetic Rewards Card",
+      "currency": "USD",
+      "balance": "-577.05",
+      "available-balance": "-577.05",
+      "balance-date": 1736899200,
+      "org": {
+        "domain": "example.com",
+        "name": "Synthetic Bank",
+        "sfin-url": "https://beta-bridge.simplefin.org/simplefin",
+        "url": "https://example.com",
+        "id": "ORG-synthetic-bank"
+      },
+      "transactions": [
+        {
+          "id": "SYN-cc-0001",
+          "posted": "2026-01-06T12:00:00+00:00",
+          "transacted_at": "2026-01-06T12:00:00+00:00",
+          "amount": "-52.30",
+          "description": "TRADER JOE S #123 NEW YORK NY",
+          "payee_name": "TRADER JOE'S"
+        },
+        {
+          "id": "SYN-cc-0002",
+          "posted": "2026-01-08T12:00:00+00:00",
+          "transacted_at": "2026-01-08T12:00:00+00:00",
+          "amount": "-15.00",
+          "description": "NETFLIX.COM",
+          "payee_name": "NETFLIX"
+        },
+        {
+          "id": "SYN-cc-0003",
+          "posted": "2026-01-09T12:00:00+00:00",
+          "transacted_at": "2026-01-09T12:00:00+00:00",
+          "amount": "-9.75",
+          "description": "UBER EATS",
+          "payee_name": "UBER EATS"
+        },
+        {
+          "id": "SYN-cc-0004",
+          "posted": "2026-01-11T12:00:00+00:00",
+          "transacted_at": "2026-01-11T12:00:00+00:00",
+          "amount": "1500.00",
+          "description": "AUTOMATIC PAYMENT - THANK YOU",
+          "payee_name": null
+        }
+      ]
+    }
+  ]
+}

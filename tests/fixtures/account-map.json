@@ -1,0 +1,15 @@
+{
+  "_comment": "Synthetic account map for the test suite. Maps the two fake SimpleFin account ids in tests/fixtures/simplefin-2026-01-15.json to beancount accounts. Not real — committed so the suite runs clone-and-run.",
+  "accounts": [
+    {
+      "simplefin_id": "ACT-synthetic-checking-0001",
+      "beancount_account": "Assets:Cash:MyBank:Checking",
+      "default_expense": "Expenses:Uncategorized"
+    },
+    {
+      "simplefin_id": "ACT-synthetic-card-0002",
+      "beancount_account": "Liabilities:CreditCard:MyBank:Rewards",
+      "default_expense": "Expenses:Uncategorized"
+    }
+  ]
+}

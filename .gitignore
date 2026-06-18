@@ -1,0 +1,28 @@
+.venv/
+*.pyc
+__pycache__/
+.DS_Store
+
+# secrets — never commit
+.env
+*.token
+simplefin-token.txt
+
+# your real financial data — never commit (keep it private + local).
+# Anchored to the repo root with a leading slash so these match ONLY the top-level
+# private dirs, not the committed synthetic copies under tests/fixtures/ (e.g.
+# tests/fixtures/ledger/ must stay tracked).
+/data/
+/ledger/
+/importers/account-map.json
+/importers/categories_rules.py
+
+# beancount parser cache
+*.picklecache
+
+# pytest
+.pytest_cache/
+
+# NOTE: tests/fixtures/ IS committed on purpose — it holds synthetic (fake)
+# data so the suite runs clone-and-run. Your real data lives in data/ + ledger/
+# (gitignored above) and never enters git.

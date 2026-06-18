@@ -1,0 +1,68 @@
+; Synthetic test ledger — FAKE data, committed on purpose so the suite runs
+; clone-and-run with no real ledger present. Every transaction here mirrors the
+; structure of a real import (simplefin_id metadata on SimpleFin-sourced rows,
+; csv_source/csv_line on backfill rows) but the accounts, amounts, and merchants
+; are invented. The simplefin_id values match tests/fixtures/simplefin-2026-01-15.json
+; so the idempotency test (re-import → 0 net new) holds.
+;
+; This ledger is COMPLETE (both legs of every transfer are present), so the
+; Assets:Transfers clearing account nets to exactly 0 — that is the portable
+; invariant the integrity test checks. (A real ledger may carry a small, explained
+; nonzero residual from history-edge effects; a synthetic complete ledger nets to 0.)
+
+option "title" "Synthetic Test Ledger"
+option "operating_currency" "USD"
+
+; === Accounts ===
+2020-01-01 open Assets:Cash:MyBank:Checking              USD
+2020-01-01 open Liabilities:CreditCard:MyBank:Rewards    USD
+2020-01-01 open Assets:Transfers                         USD  ; one-sided transfer legs net here; non-zero balance = unmatched
+2020-01-01 open Income:Salary                            USD
+2020-01-01 open Income:Interest                          USD
+2020-01-01 open Expenses:Food:Groceries                 USD
+2020-01-01 open Expenses:Food:Restaurants               USD
+2020-01-01 open Expenses:Subscriptions                  USD
+2020-01-01 open Expenses:Utilities                      USD
+2020-01-01 open Expenses:Uncategorized                  USD
+
+; === SimpleFin-sourced transactions (checking) ===
+2026-01-05 * "ACME PAYROLL DIRECT DEPOSIT" "ACME CORP"
+  simplefin_id: "SYN-chk-0001"
+  Assets:Cash:MyBank:Checking  3000.00 USD
+  Income:Salary
+
+2026-01-07 * "ONLINE ACH PAYMENT THANK YOU"
+  simplefin_id: "SYN-chk-0002"
+  Assets:Cash:MyBank:Checking  -1500.00 USD
+  Assets:Transfers
+
+2026-01-10 * "INTEREST PAYMENT"
+  simplefin_id: "SYN-chk-0003"
+  Assets:Cash:MyBank:Checking  0.50 USD
+  Income:Interest
+
+2026-01-12 * "CON ED OF NY CECONY"
+  simplefin_id: "SYN-chk-0004"
+  Assets:Cash:MyBank:Checking  -85.40 USD
+  Expenses:Utilities
+
+; === SimpleFin-sourced transactions (credit card) ===
+2026-01-06 * "TRADER JOE S #123 NEW YORK NY"
+  simplefin_id: "SYN-cc-0001"
+  Liabilities:CreditCard:MyBank:Rewards  -52.30 USD
+  Expenses:Food:Groceries
+
+2026-01-08 * "NETFLIX.COM"
+  simplefin_id: "SYN-cc-0002"
+  Liabilities:CreditCard:MyBank:Rewards  -15.00 USD
+  Expenses:Subscriptions
+
+2026-01-09 * "UBER EATS"
+  simplefin_id: "SYN-cc-0003"
+  Liabilities:CreditCard:MyBank:Rewards  -9.75 USD
+  Expenses:Food:Restaurants
+
+2026-01-11 * "AUTOMATIC PAYMENT - THANK YOU"
+  simplefin_id: "SYN-cc-0004"
+  Liabilities:CreditCard:MyBank:Rewards  1500.00 USD
+  Assets:Transfers
