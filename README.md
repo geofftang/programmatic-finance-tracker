@@ -74,7 +74,7 @@ cp importers/account-map.example.json importers/account-map.json
 **3 — Sync, categorize, query:**
 
 ```bash
-.venv/bin/python scripts/fetch-simplefin.py          # → data/simplefin-YYYY-MM-DD.json (45-day lookback)
+.venv/bin/python scripts/fetch-simplefin.py          # → data/simplefin-YYYY-MM-DD.json (--lookback-days, default 45; run daily via cron/launchd)
 .venv/bin/python importers/import.py extract --existing ledger/main.beancount data/simplefin-*.json
 #   ↑ extracts deduplicated beancount entries; review, then append to your ledger/transactions/
 
@@ -119,7 +119,7 @@ The repo ships no real data. `tests/fixtures/` holds a small fake ledger, a fake
 Noted so each absence reads as a decision, not an oversight:
 
 - **No multi-user / family accounts.** Single-user by design. Multiple people's data raises blast radius and custody responsibility — full-disk encryption and encrypted backups stop being optional — so it's deferred rather than half-built.
-- **No real-time sync.** SimpleFIN is pulled on demand on a monthly-ish cadence (45-day lookback by default); there's no streaming layer, which the use case doesn't need.
+- **No real-time/streaming layer.** SimpleFIN is pull-based (no webhooks or push), so you sync on whatever schedule you want — a daily `cron`/`launchd` job is typical. The `--lookback-days` window (default 45) is just how far back each fetch reaches, not a cadence; idempotent `simplefin_id` dedup makes overlapping or frequent pulls safe — re-importing already-seen transactions yields zero net-new, so nothing is missed or double-counted. A streaming layer would add complexity the use case doesn't need.
 - **No LLM in the write path.** Categorization is deterministic regex, and the AI only ever reads the SQLite mirror. A model could *suggest* categorizations, but it would be suggestion-only and sandboxed — keeping the ledger fully auditable and the agent off the lethal-trifecta. See [docs/DESIGN.md](docs/DESIGN.md#security-model--built-vs-planned).
 
 ## License
